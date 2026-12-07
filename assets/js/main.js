@@ -1,109 +1,325 @@
-// ── Stone Data — with real royalty-free photography ─────────────────────────
-// Sources: Unsplash (unsplash.com/license) · Pexels (pexels.com/license)
+// ── Stone Data — with verified real Pexels & Unsplash photography ─────────────
+// Sources: Pexels (pexels.com/license) · Unsplash (unsplash.com/license)
 // All images are free for commercial use; no attribution legally required.
 const stones = [
   // ── INDIAN MARBLE ──────────────────────────────────────────────────────────
   {
     id: 1, category: 'indian',
-    name: 'Makrana Super White', origin: 'Rajasthan, India',
+    name: 'Makrana / Pure White Marble', origin: 'Rajasthan, India',
     finishes: ['Polished', 'Honed'],
-    desc: 'The legendary marble of the Taj Mahal. Pure crystalline white with subtle pearlescent sparkle — the pinnacle of Indian marble.',
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85&fit=crop&auto=format',
+    desc: 'Classic Rajasthan white marble for luxury flooring and export slabs.',
+    img: 'https://images.pexels.com/photos/4709431/pexels-photo-4709431.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#f0ece3 0%,#e5e0d5 50%,#d8d2c5 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
   {
     id: 2, category: 'indian',
-    name: 'Kishangarh Pink', origin: 'Rajasthan, India',
-    finishes: ['Polished', 'Leathered'],
-    desc: 'Warm blush tones with elegant grey veining — India\'s most sought-after pink marble for luxury interiors.',
-    img: 'https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#e8d5cc 0%,#dcc5b8 50%,#c8a898 100%)',
-    credit: 'Photo: Unsplash'
+    name: 'Indian R White Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Honed', 'Leathered'],
+    desc: 'Fine-grained white marble ideal for commercial floors and cladding.',
+    img: 'https://images.pexels.com/photos/4709531/pexels-photo-4709531.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#ece8e0 0%,#e0dbd0 50%,#d4cfc2 100%)',
+    credit: 'Photo: Pexels'
   },
   {
     id: 3, category: 'indian',
-    name: 'Ambaji White', origin: 'Gujarat, India',
+    name: 'Indian Toronto Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Soft linear veining on neutral stone for modern countertops and lobbies.',
+    img: 'https://images.pexels.com/photos/3847492/pexels-photo-3847492.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#dedad2 0%,#cbc5ba 50%,#b8b0a3 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 4, category: 'indian',
+    name: 'Cappuccino Marble', origin: 'Rajasthan, India',
     finishes: ['Polished', 'Honed', 'Leathered'],
-    desc: 'Premium commercial-grade white marble with clean background and minimal veining. Versatile, elegant, durable.',
-    img: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#ece8e0 0%,#e0dbd0 50%,#d4cfc2 100%)',
-    credit: 'Photo: Unsplash'
+    desc: 'Warm caramel and espresso tones for residential floors and vanities.',
+    img: 'https://images.pexels.com/photos/16777685/pexels-photo-16777685.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#b89f86 0%,#9e8268 50%,#7f634b 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 5, category: 'indian',
+    name: 'Grafitto Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Crisp graphite veining on a light base for cut-to-size export slabs.',
+    img: 'https://images.pexels.com/photos/6769871/pexels-photo-6769871.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#d6d6d4 0%,#b8b8b5 50%,#949490 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 6, category: 'indian',
+    name: 'Rainforest Green Marble', origin: 'Udaipur, Rajasthan',
+    finishes: ['Polished', 'Leathered', 'Honed'],
+    desc: 'Signature Udaipur emerald marble for feature walls and countertops.',
+    img: 'https://images.pexels.com/photos/4705925/pexels-photo-4705925.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#1d3b2f 0%,#2e5e4e 50%,#142820 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 7, category: 'indian',
+    name: 'Rainforest Gold Marble', origin: 'Udaipur, Rajasthan',
+    finishes: ['Polished', 'Leathered'],
+    desc: 'Golden-ochre Udaipur marble with russet veins for wall cladding.',
+    img: 'https://images.pexels.com/photos/40904737/pexels-photo-40904737.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#9f7b45 0%,#7d5c2e 50%,#5a401d 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 8, category: 'indian',
+    name: 'Rainforest Multicolor Marble', origin: 'Udaipur, Rajasthan',
+    finishes: ['Polished', 'Leathered', 'Honed'],
+    desc: 'Forest green and amber earth tones suited for dramatic focal walls.',
+    img: 'https://images.pexels.com/photos/19825031/pexels-photo-19825031.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#4f5a3e 0%,#7b5c3b 50%,#2b3a2e 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 9, category: 'indian',
+    name: 'Spider Green Marble', origin: 'Udaipur, Rajasthan',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Deep Udaipur green marble with web veining for bookmatched slabs.',
+    img: 'https://images.pexels.com/photos/11255114/pexels-photo-11255114.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#1f4738 0%,#2d634f 50%,#122b21 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 10, category: 'indian',
+    name: 'Imperial Green Marble', origin: 'Udaipur, Rajasthan',
+    finishes: ['Polished', 'Honed', 'Leathered'],
+    desc: 'Dense emerald Indian marble for flooring, temples, and vanities.',
+    img: 'https://images.pexels.com/photos/4705929/pexels-photo-4705929.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#163829 0%,#24523d 50%,#0e261b 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 11, category: 'indian',
+    name: 'Indian Serpentine (Serfinjinte)', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Olive-green serpentine marble favored for cladding and precision tiles.',
+    img: 'https://images.pexels.com/photos/1571587/pexels-photo-1571587.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#2d4233 0%,#3d5a45 50%,#1d2b21 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 12, category: 'indian',
+    name: 'Carbon Black Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Leathered', 'Honed'],
+    desc: 'Deep charcoal-black Indian marble for minimalist floors and panels.',
+    img: 'https://images.pexels.com/photos/18325723/pexels-photo-18325723.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#141414 0%,#222222 50%,#0a0a0a 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 13, category: 'indian',
+    name: 'Magic Black Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Black marble with silver-white striations for feature walls and tops.',
+    img: 'https://images.pexels.com/photos/4709454/pexels-photo-4709454.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#18181a 0%,#29292d 50%,#0f0f10 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 14, category: 'indian',
+    name: 'Mercury Black Marble', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Leathered'],
+    desc: 'Obsidian-toned marble with subtle grey waves for luxury lobbies.',
+    img: 'https://images.pexels.com/photos/18325723/pexels-photo-18325723.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#1a1a1c 0%,#2c2c30 50%,#101012 100%)',
+    credit: 'Photo: Pexels'
   },
 
   // ── IMPORTED & ITALIAN MARBLE ──────────────────────────────────────────────
   {
-    id: 4, category: 'imported',
+    id: 15, category: 'imported',
+    name: 'Italian Carrara Marble', origin: 'Carrara, Italy',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Classic Tuscan white-grey marble for timeless flooring and baths.',
+    img: 'https://images.pexels.com/photos/3847501/pexels-photo-3847501.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#eeece8 0%,#dedad2 50%,#ccc7bd 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 16, category: 'imported',
+    name: 'Italian Botticino Marble', origin: 'Brescia, Italy',
+    finishes: ['Polished', 'Honed'],
+    desc: 'Warm ivory-beige Italian marble for hotel lobbies and staircases.',
+    img: 'https://images.pexels.com/photos/11285341/pexels-photo-11285341.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#e5d8c5 0%,#d4c2a8 50%,#bfa88a 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 17, category: 'imported',
+    name: 'Portoro Italian Marble', origin: 'La Spezia, Italy',
+    finishes: ['Polished'],
+    desc: 'Jet-black Italian marble with gold veins for statement surfaces.',
+    img: 'https://images.pexels.com/photos/18325723/pexels-photo-18325723.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#1a1a18 0%,#242320 50%,#1e1e1a 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 18, category: 'imported',
     name: 'Calacatta Gold', origin: 'Carrara, Italy',
     finishes: ['Polished'],
-    desc: 'The world\'s most coveted Italian marble — pristine white with dramatic gold and grey veining. The apex of luxury stone.',
+    desc: 'Pristine Italian white marble with bold gold and grey veining.',
     img: 'https://images.unsplash.com/photo-1573656160636-b4e4f3e1f54d?w=700&q=85&fit=crop&auto=format',
     fallback: 'linear-gradient(135deg,#f2ede4 0%,#e8e0d0 50%,#ddd4c0 100%)',
     credit: 'Photo: Unsplash'
   },
   {
-    id: 5, category: 'imported',
+    id: 19, category: 'imported',
     name: 'Statuario Venato', origin: 'Italy',
     finishes: ['Polished', 'Honed'],
-    desc: 'Bold grey veins cut dramatically across pristine white — an architect\'s signature material for feature walls and countertops.',
-    img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=85&fit=crop&auto=format',
+    desc: 'Bold grey veins across crisp white for feature walls and counters.',
+    img: 'https://images.pexels.com/photos/4709531/pexels-photo-4709531.jpeg?auto=compress&cs=tinysrgb&w=1200',
     fallback: 'linear-gradient(135deg,#eeece8 0%,#e4e0da 50%,#d8d2ca 100%)',
-    credit: 'Photo: Unsplash'
-  },
-  {
-    id: 6, category: 'imported',
-    name: 'Portoro Black Gold', origin: 'Italy',
-    finishes: ['Polished'],
-    desc: 'Luxurious jet-black background with gold and white veining. The ultimate statement marble for feature surfaces.',
-    img: 'https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#1a1a18 0%,#242320 50%,#1e1e1a 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
 
   // ── GRANITE ───────────────────────────────────────────────────────────────
   {
-    id: 7, category: 'granite',
-    name: 'Black Galaxy', origin: 'Andhra Pradesh, India',
-    finishes: ['Polished', 'Leathered'],
-    desc: 'Deep black background with golden bronzite and plagioclase star-like patterns — dramatic, durable, and deeply luxurious.',
-    img: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#0d0d10 0%,#15151a 50%,#101015 100%)',
-    credit: 'Photo: Unsplash'
+    id: 20, category: 'granite',
+    name: 'Imperial White Granite', origin: 'India',
+    finishes: ['Polished', 'Flamed', 'Leathered'],
+    desc: 'Crisp off-white granite speckled with grey, ideal for countertops.',
+    img: 'https://images.pexels.com/photos/6769871/pexels-photo-6769871.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#e4e0da 0%,#d2ccc2 50%,#beb6aa 100%)',
+    credit: 'Photo: Pexels'
   },
   {
-    id: 8, category: 'granite',
-    name: 'Kashmir White', origin: 'Tamil Nadu, India',
+    id: 21, category: 'granite',
+    name: 'Alaska White Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Leathered'],
+    desc: 'Frosty white granite with dark mineral clusters for kitchen islands.',
+    img: 'https://images.pexels.com/photos/4705833/pexels-photo-4705833.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#e6e6e4 0%,#c8c8c4 50%,#9c9c98 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 22, category: 'granite',
+    name: 'Alaska Grey Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Leathered', 'Honed'],
+    desc: 'Cool slate-grey granite built for commercial floors and cladding.',
+    img: 'https://images.pexels.com/photos/35594957/pexels-photo-35594957.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#9b9ea3 0%,#777a80 50%,#54575c 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 23, category: 'granite',
+    name: 'Kashmir White Granite', origin: 'Tamil Nadu, India',
     finishes: ['Polished', 'Flamed', 'Leathered'],
-    desc: 'White to cream background with grey, burgundy and green mineral specks. India\'s most popular export granite.',
-    img: 'https://images.pexels.com/photos/6468454/pexels-photo-6468454.jpeg?w=700&q=85&fit=crop',
+    desc: 'Creamy white Indian granite with garnet specks for export slabs.',
+    img: 'https://images.pexels.com/photos/4709531/pexels-photo-4709531.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#ddd8cc 0%,#ccc5b5 50%,#c0b8a5 100%)',
     credit: 'Photo: Pexels'
   },
   {
-    id: 9, category: 'granite',
-    name: 'Tan Brown', origin: 'Andhra Pradesh, India',
+    id: 24, category: 'granite',
+    name: 'Lakha Red Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Flamed'],
+    desc: 'Deep crimson Rajasthani granite for facades and exterior paving.',
+    img: 'https://images.pexels.com/photos/15059473/pexels-photo-15059473.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#7a2626 0%,#5c1a1a 50%,#3d1010 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 25, category: 'granite',
+    name: 'Jhansi Red Granite', origin: 'Uttar Pradesh, India',
+    finishes: ['Polished', 'Flamed', 'Honed'],
+    desc: 'Warm terracotta-red granite for commercial flooring and steps.',
+    img: 'https://images.pexels.com/photos/35941523/pexels-photo-35941523.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#8f3c33 0%,#6e2b24 50%,#4d1b16 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 26, category: 'granite',
+    name: 'Rosy Pink Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Flamed', 'Honed'],
+    desc: 'Soft rose-pink granite flecked with quartz for large-scale floors.',
+    img: 'https://images.pexels.com/photos/30461343/pexels-photo-30461343.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#c99f98 0%,#ad817a 50%,#8c625b 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 27, category: 'granite',
+    name: 'Bala Flower Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Flamed', 'Leathered'],
+    desc: 'Consistent grey-and-rose granite for high-traffic floors and tiles.',
+    img: 'https://images.pexels.com/photos/17812375/pexels-photo-17812375.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#b5a8a3 0%,#8f827d 50%,#6b5f5b 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 28, category: 'granite',
+    name: 'Tiger Skin Granite', origin: 'India',
     finishes: ['Polished', 'Leathered', 'Flamed'],
-    desc: 'Rich dark brown with tan and black phenocrysts. Structurally superior, timeless, and globally exported.',
-    img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#4a3528 0%,#5a4030 50%,#3a2820 100%)',
-    credit: 'Photo: Unsplash'
+    desc: 'Golden-amber and charcoal wavy bands for bold kitchen counters.',
+    img: 'https://images.pexels.com/photos/11499001/pexels-photo-11499001.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#a37846 0%,#734f29 50%,#3d2914 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 29, category: 'granite',
+    name: 'Royal Green Granite', origin: 'Rajasthan, India',
+    finishes: ['Polished', 'Leathered', 'Flamed'],
+    desc: 'Rich forest-green granite with fine shimmer for exterior facades.',
+    img: 'https://images.pexels.com/photos/6952648/pexels-photo-6952648.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#1d362b 0%,#2a4d3d 50%,#12241c 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 30, category: 'granite',
+    name: 'Blue In Night Granite', origin: 'India',
+    finishes: ['Polished', 'Leathered'],
+    desc: 'Midnight-black granite with sapphire flashes for luxury bar tops.',
+    img: 'https://images.pexels.com/photos/4612379/pexels-photo-4612379.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#141d2e 0%,#1d2b45 50%,#0b101a 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 31, category: 'granite',
+    name: 'Polished Black & Pearl Granite', origin: 'India',
+    finishes: ['Polished', 'Leathered'],
+    desc: 'Jet-black granite with silver-pearl flecks for export countertops.',
+    img: 'https://images.pexels.com/photos/4709454/pexels-photo-4709454.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#121214 0%,#232326 50%,#08080a 100%)',
+    credit: 'Photo: Pexels'
   },
 
   // ── ONYX & BACKLIT ────────────────────────────────────────────────────────
   {
-    id: 10, category: 'onyx',
-    name: 'Iranian Green Onyx', origin: 'Iran',
+    id: 32, category: 'onyx',
+    name: 'Lady Onyx Marble', origin: 'Imported & Processed',
     finishes: ['Polished', 'Backlit'],
-    desc: 'Translucent emerald and jade green with layered white banding — spectacular backlit feature stone for bars, reception walls, and luxury bathrooms.',
-    img: 'https://images.unsplash.com/photo-1558618047-f4e70e3e76e3?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#1a4030 0%,#1e5035 50%,#0d3528 100%)',
-    credit: 'Photo: Unsplash'
+    desc: 'Translucent blush-rose onyx ideal for backlit walls and vanities.',
+    img: 'https://images.pexels.com/photos/41454533/pexels-photo-41454533.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#e3c7c2 0%,#cfa69f 50%,#b3847c 100%)',
+    credit: 'Photo: Pexels'
   },
   {
-    id: 11, category: 'onyx',
+    id: 33, category: 'onyx',
+    name: 'Banded / Backlit Onyx Slabs & Tiles', origin: 'Imported & Processed',
+    finishes: ['Polished', 'Backlit', 'Honed'],
+    desc: 'Luminous multi-banded onyx for LED-backlit panels and bar fronts.',
+    img: 'https://images.pexels.com/photos/13214152/pexels-photo-13214152.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#c9a26b 0%,#9e733b 50%,#6b4b22 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 34, category: 'onyx',
+    name: 'Iranian Green Onyx', origin: 'Iran',
+    finishes: ['Polished', 'Backlit'],
+    desc: 'Translucent emerald onyx with white bands for backlit interiors.',
+    img: 'https://images.pexels.com/photos/1571587/pexels-photo-1571587.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    fallback: 'linear-gradient(135deg,#1a4030 0%,#1e5035 50%,#0d3528 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 35, category: 'onyx',
     name: 'Honey Gold Onyx', origin: 'Turkey',
     finishes: ['Polished', 'Backlit'],
-    desc: 'Warm amber to honey tones with flowing white banding. Breathtaking when backlit — transforms ordinary spaces into extraordinary ones.',
+    desc: 'Warm amber-honey onyx with flowing bands for backlit feature walls.',
     img: 'https://images.unsplash.com/photo-1543161949-1f9193812ce8?w=700&q=85&fit=crop&auto=format',
     fallback: 'linear-gradient(135deg,#8a6020 0%,#c09040 50%,#d0a850 100%)',
     credit: 'Photo: Unsplash'
@@ -111,71 +327,98 @@ const stones = [
 
   // ── QUARTZITE & EXOTIC ────────────────────────────────────────────────────
   {
-    id: 12, category: 'quartzite',
+    id: 36, category: 'quartzite',
     name: 'Super White Quartzite', origin: 'Brazil',
     finishes: ['Polished', 'Leathered', 'Honed'],
-    desc: 'Ultra-white quartzite with delicate grey movement — the marble aesthetic with granite\'s structural strength. Ideal for high-use surfaces.',
-    img: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=700&q=85&fit=crop&auto=format',
+    desc: 'Ultra-white Brazilian quartzite combining marble looks with high strength.',
+    img: 'https://images.pexels.com/photos/41454534/pexels-photo-41454534.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#ece8e0 0%,#e2dcd0 50%,#d4ccc0 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
   {
-    id: 13, category: 'quartzite',
+    id: 37, category: 'quartzite',
     name: 'Blue Sodalite', origin: 'Brazil',
     finishes: ['Polished', 'Leathered'],
-    desc: 'Dramatic cobalt blue and grey with striking white crystal veins. One of the most exotic and rare stones available anywhere in the world.',
-    img: 'https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?w=700&q=85&fit=crop&auto=format',
+    desc: 'Rare cobalt-blue exotic stone with striking white crystal veining.',
+    img: 'https://images.pexels.com/photos/7599796/pexels-photo-7599796.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#2a3a5a 0%,#1e304a 50%,#1a2a4a 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
 
   // ── SANDSTONE & SLATE ─────────────────────────────────────────────────────
   {
-    id: 14, category: 'sandstone',
-    name: 'Dholpur Beige Sandstone', origin: 'Rajasthan, India',
+    id: 38, category: 'sandstone',
+    name: 'Agra Red Sandstone', origin: 'Rajasthan & UP, India',
     finishes: ['Honed', 'Sandblasted', 'Natural'],
-    desc: 'Warm beige Rajasthani sandstone — the material of Mughal palaces. Prized for exteriors, garden features, and heritage restoration.',
-    img: 'https://images.pexels.com/photos/12956025/pexels-photo-12956025.jpeg?w=700&q=85&fit=crop',
+    desc: 'Heritage Indian red sandstone for facades, courtyards, and restoration.',
+    img: 'https://images.pexels.com/photos/35941523/pexels-photo-35941523.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#99493d 0%,#7a352b 50%,#59231b 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 39, category: 'sandstone',
+    name: 'Jaisalmer Yellow Sandstone', origin: 'Jaisalmer, Rajasthan',
+    finishes: ['Honed', 'Natural Split', 'Sandblasted'],
+    desc: 'Golden Rajasthan desert stone for villa exteriors and paving.',
+    img: 'https://images.pexels.com/photos/19371407/pexels-photo-19371407.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#d4b16a 0%,#b89249 50%,#947232 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 40, category: 'sandstone',
+    name: 'Beige Sandstone', origin: 'Rajasthan, India',
+    finishes: ['Honed', 'Sandblasted', 'Natural'],
+    desc: 'Slip-resistant warm beige sandstone for cladding and pool decks.',
+    img: 'https://images.pexels.com/photos/35500700/pexels-photo-35500700.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#d1bfa0 0%,#bba480 50%,#9c8562 100%)',
+    credit: 'Photo: Pexels'
+  },
+  {
+    id: 41, category: 'sandstone',
+    name: 'Rainbow Sandstone', origin: 'Rajasthan, India',
+    finishes: ['Honed', 'Sandblasted', 'Natural'],
+    desc: 'Multi-hued ochre and rose sandstone for artistic wall cladding.',
+    img: 'https://images.pexels.com/photos/12956025/pexels-photo-12956025.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#c4a870 0%,#b89060 50%,#a88050 100%)',
     credit: 'Photo: Pexels'
   },
   {
-    id: 15, category: 'sandstone',
-    name: 'Kotah Blue Slate', origin: 'Rajasthan, India',
+    id: 42, category: 'sandstone',
+    name: 'Silver Grey Sandstone', origin: 'Rajasthan, India',
     finishes: ['Natural Split', 'Honed', 'Flamed'],
-    desc: 'Blue-grey Rajasthani slate prized for exteriors, flooring, landscaping, and wall cladding. Durable, slip-resistant, and naturally beautiful.',
-    img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=700&q=85&fit=crop&auto=format',
-    fallback: 'linear-gradient(135deg,#3a4a5a 0%,#2a3a4a 50%,#253040 100%)',
-    credit: 'Photo: Unsplash'
+    desc: 'Cool-grey Indian sandstone for minimalist patios and cladding.',
+    img: 'https://images.pexels.com/photos/35594957/pexels-photo-35594957.jpeg?auto=compress&cs=tinysrgb&w=800',
+    fallback: 'linear-gradient(135deg,#8d9299 0%,#6e737a 50%,#4f5359 100%)',
+    credit: 'Photo: Pexels'
   },
 
   // ── CNC & TEXTURE ─────────────────────────────────────────────────────────
   {
-    id: 16, category: 'cnc',
-    name: 'Jali Screen Design', origin: 'CNC Carved — Udaipur',
+    id: 43, category: 'cnc',
+    name: 'Jali Screen Design', origin: 'CNC Carved, Udaipur',
     finishes: ['Sandblasted', 'Polished'],
-    desc: 'Intricate geometric jali patterns CNC-routed in marble or sandstone for screens, partition panels, and decorative cladding.',
-    img: 'https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?w=700&q=85&fit=crop&auto=format',
+    desc: 'Geometric CNC-routed stone screens and decorative partition panels.',
+    img: 'https://images.pexels.com/photos/6788243/pexels-photo-6788243.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#1a1a1a 0%,#2a2520 50%,#252520 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
   {
-    id: 17, category: 'cnc',
-    name: 'Wave Texture Panel', origin: 'CNC Textured — Udaipur',
+    id: 44, category: 'cnc',
+    name: 'Wave Texture Panel', origin: 'CNC Textured, Udaipur',
     finishes: ['Natural', 'Leathered'],
-    desc: 'Flowing wave reliefs CNC-carved into marble slabs — perfect for stunning feature wall applications in luxury hotels and residences.',
-    img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=700&q=85&fit=crop&auto=format',
+    desc: 'Flowing CNC wave reliefs carved in marble for luxury feature walls.',
+    img: 'https://images.pexels.com/photos/40228939/pexels-photo-40228939.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#c8baa8 0%,#b8a898 50%,#a89880 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   },
   {
-    id: 18, category: 'cnc',
-    name: 'Fluted Column Finish', origin: 'CNC Carved — Udaipur',
+    id: 45, category: 'cnc',
+    name: 'Fluted Column Finish', origin: 'CNC Carved, Udaipur',
     finishes: ['Polished', 'Honed'],
-    desc: 'Classical and contemporary fluted profiles in marble for columns, pillars, feature walls, and architectural trim work.',
-    img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700&q=85&fit=crop&auto=format',
+    desc: 'Precision fluted marble profiles for columns, pillars, and trim.',
+    img: 'https://images.pexels.com/photos/38149905/pexels-photo-38149905.jpeg?auto=compress&cs=tinysrgb&w=800',
     fallback: 'linear-gradient(135deg,#e8e0d8 0%,#ddd5ca 50%,#c0b8a5 100%)',
-    credit: 'Photo: Unsplash'
+    credit: 'Photo: Pexels'
   }
 ];
 
@@ -197,7 +440,7 @@ function createStoneCardHTML(s, i) {
       <img
         class="stone-card-photo"
         src="${s.img}"
-        alt="${s.name} — ${s.origin} — natural stone texture"
+        alt="${s.name}, ${s.origin}, natural stone texture"
         loading="lazy"
         decoding="async"
         style="background:${s.fallback};"
@@ -211,7 +454,7 @@ function createStoneCardHTML(s, i) {
         <div>${s.finishes.map(f => `<span class="finish-tag">${f}</span>`).join('')}</div>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:#fff;margin:0.4rem 0 0.2rem;line-height:1.3;">${s.name}</h3>
         <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:0.75rem;">${s.origin}</div>
-        <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:1rem;">${s.desc}</p>
+        <p style="font-size:0.86rem;color:rgba(255,255,255,0.72);line-height:1.55;margin-bottom:1rem;">${s.desc}</p>
 
         <div class="stone-card-actions">
           <button onclick="event.stopPropagation();openModal('${s.name}')" class="btn-primary" style="font-size:0.6rem;padding:0.6rem 1.25rem;width:100%;justify-content:center;">
@@ -494,8 +737,57 @@ function initCursor() {
   });
 }
 
+// ── Slab Reveal Preloader (guarded, plays once per session) ─────────────
+function initPreloader() {
+  const preloader = document.getElementById('site-preloader');
+  if (!preloader) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let alreadySeen = false;
+  try {
+    alreadySeen = document.documentElement.classList.contains('preloader-seen') || !!sessionStorage.getItem('modi_preloader_shown');
+  } catch (e) {
+    alreadySeen = document.documentElement.classList.contains('preloader-seen');
+  }
+
+  if (alreadySeen || prefersReduced) {
+    preloader.classList.add('is-done');
+    document.body.style.overflow = '';
+    return;
+  }
+
+  document.body.style.overflow = 'hidden';
+  let completed = false;
+
+  const markSeen = () => {
+    try {
+      sessionStorage.setItem('modi_preloader_shown', '1');
+    } catch (e) {}
+  };
+
+  const liftSlab = () => {
+    if (completed) return;
+    completed = true;
+    markSeen();
+    preloader.classList.add('is-exiting');
+    setTimeout(() => {
+      preloader.classList.add('is-lifting');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        preloader.classList.add('is-done');
+      }, 880);
+    }, 240);
+  };
+
+  setTimeout(liftSlab, 1250);
+  setTimeout(() => {
+    if (!completed) liftSlab();
+  }, 2400);
+}
+
 // ── Init ───────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initPreloader();
   renderCategoryCatalog();
   renderStones('all');
   initModal();

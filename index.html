@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(sessionStorage.getItem('modi_preloader_shown')){document.documentElement.classList.add('preloader-seen');}}catch(e){}</script>
   <title>Modi International – The World's Finest Stone, Perfected</title>
   <link rel="icon" type="image/png" href="logo-mark.png" />
   <meta name="description"
@@ -15,7 +16,7 @@
     rel="stylesheet" />
   <!-- Preload hero image for LCP performance -->
   <link rel="preload" as="image"
-    href="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=1920&q=85&fit=crop&auto=format" />
+    href="https://images.pexels.com/photos/18325723/pexels-photo-18325723.jpeg?auto=compress&cs=tinysrgb&w=1920" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,6 +43,21 @@
 </head>
 
 <body>
+
+  <!-- Slab Reveal Preloader -->
+  <div id="site-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <img src="logo-mark.png" alt="Modi International" class="preloader-mark" />
+        <div class="preloader-wordmark">MODI</div>
+        <div class="preloader-submark">International</div>
+        <div class="preloader-tagline">Crafted by Nature. Delivered Worldwide</div>
+      </div>
+      <div class="preloader-track">
+        <div class="preloader-fill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
@@ -75,7 +91,8 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav id="desktopNav" style="display:flex;align-items:center;gap:2.5rem;">
+      <nav id="desktopNav" style="display:flex;align-items:center;gap:2.25rem;">
+        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
         <a href="products.html" class="nav-link">Products</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="about.html" class="nav-link">About Us</a>
@@ -101,6 +118,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <button onclick="toggleMenu()"
       style="position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;cursor:pointer;font-size:1.5rem;">✕</button>
+    <a href="index.html" class="mobile-menu-link active" aria-current="page" onclick="toggleMenu()">Home</a>
     <a href="products.html" class="mobile-menu-link" onclick="toggleMenu()">Products</a>
     <a href="services.html" class="mobile-menu-link" onclick="toggleMenu()">Services</a>
     <a href="about.html" class="mobile-menu-link" onclick="toggleMenu()">About Us</a>
@@ -154,16 +172,15 @@
     <div class="hero-content">
       <div class="hero-eyebrow">
         <span></span>
-        Udaipur, Rajasthan, India &nbsp;·&nbsp; <!-- TODO(soumya): verify/replace founding year -->[confirm founding
-        year]
+        Udaipur, Rajasthan, India &nbsp;·&nbsp; Est. 1999
         <span></span>
       </div>
       <h1 class="hero-title">
         The World's Finest<br /><em>Stone, Perfected</em>
       </h1>
       <p class="hero-subtitle">
-        Three decades of heritage in sourcing, processing, and exporting world-class natural stone — marble, granite,
-        quartzite and exotic stones — from the stone capital of India to discerning clients worldwide.
+        Three decades of heritage in sourcing, processing, and exporting world-class natural stone, including marble, granite,
+        quartzite, and exotic stones, from the stone capital of India to discerning clients worldwide.
       </p>
       <div class="hero-ctas">
         <a href="products.html" class="btn-primary">
@@ -180,13 +197,11 @@
     <div class="stats-bar">
       <div style="max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;">
         <div class="stat-item">
-          <!-- TODO(soumya): verify/replace years of legacy (original draft had 25+ vs Est. 1998) -->
-          <span class="stat-num">[confirm years]+</span>
+          <span class="stat-num">27+</span>
           <span class="stat-label">Years of Legacy</span>
         </div>
         <div class="stat-item">
-          <!-- TODO(soumya): verify/replace stone varieties count (catalog currently has 18) -->
-          <span class="stat-num">[confirm count]+</span>
+          <span class="stat-num">40+</span>
           <span class="stat-label">Stone Colors &amp; Varieties</span>
         </div>
         <div class="stat-item">
@@ -217,15 +232,14 @@
           </h2>
           <span class="h-divider" style="margin-bottom:1.5rem;"></span>
           <p style="color:rgba(17,17,17,0.65);font-size:0.95rem;line-height:1.9;margin-bottom:1.25rem;">
-            Founded by <!-- TODO(soumya): verify/replace founder name --><strong
-              style="color:#111;font-weight:600;">[confirm founder name]</strong>, Modi International stands as one of
+            Founded by <strong style="color:#111;font-weight:600;">Naveen Modi</strong>, Modi International stands as one of
             Udaipur's most trusted names in the natural stone industry. With an unwavering commitment to quality, we
             source the finest marble, granite, quartzite, onyx and sandstone directly from premier quarries across
             Rajasthan and beyond.
           </p>
           <p style="color:rgba(17,17,17,0.6);font-size:0.95rem;line-height:1.9;margin-bottom:2.5rem;">
             Our state-of-the-art processing facility in Udaipur is equipped with precision Italian machinery for
-            cutting, honing, polishing, and CNC texture work — enabling us to deliver not just raw beauty, but bespoke
+            cutting, honing, polishing, and CNC texture work, enabling us to deliver not just raw beauty, but bespoke
             architectural solutions to luxury hotels, residences, and commercial projects worldwide.
           </p>
           <a href="about.html" class="btn-primary" style="background:#2E5E4E;border-color:#2E5E4E;color:#fff;">
@@ -240,8 +254,8 @@
         <div class="reveal-right">
           <div style="position:relative;margin-bottom:2rem;">
             <div style="height:320px;position:relative;overflow:hidden;">
-              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85&fit=crop&auto=format"
-                alt="Makrana White Marble slab — close-up showing crystalline surface" loading="lazy"
+              <img src="https://images.pexels.com/photos/4709431/pexels-photo-4709431.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Makrana White Marble slab, close-up showing crystalline surface" loading="lazy"
                 style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.8s ease;"
                 onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" />
               <div
@@ -263,18 +277,16 @@
 
           <div class="about-stats-grid">
             <div class="about-stat">
-              <!-- TODO(soumya): verify/replace founding year -->
-              <div class="about-stat-num">[confirm year]</div>
+              <div class="about-stat-num">1999</div>
               <div
                 style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">
                 Year Founded</div>
             </div>
             <div class="about-stat">
-              <!-- TODO(soumya): verify/replace projects delivered count -->
-              <div class="about-stat-num">[confirm count]+</div>
+              <div class="about-stat-num">2,000+</div>
               <div
                 style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">
-                Projects Delivered</div>
+                Import &amp; Export Deals</div>
             </div>
             <div class="about-stat">
               <div class="about-stat-num">40+</div>
@@ -283,11 +295,10 @@
                 Countries Served</div>
             </div>
             <div class="about-stat">
-              <!-- TODO(soumya): verify/replace quality certification -->
-              <div class="about-stat-num">[confirm]</div>
+              <div class="about-stat-num">GST &amp; IEC</div>
               <div
                 style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">
-                Certified Quality</div>
+                Registered Exporter</div>
             </div>
           </div>
         </div>
@@ -309,14 +320,14 @@
           <h2 class="section-title section-title-light">Explore Our <em style="font-style:italic;">Collection</em></h2>
         </div>
         <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);max-width:300px;line-height:1.7;">
-          Each stone tells a geological story of millions of years — we bring these masterpieces to your space.
+          Each stone tells a geological story of millions of years, and we bring these masterpieces to your space.
         </div>
       </div>
 
       <div class="cards-grid reveal">
 
         <a href="products.html#indian" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/4709431/pexels-photo-4709431.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Indian Marble" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -333,7 +344,7 @@
         </a>
 
         <a href="products.html#imported" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1573656160636-b4e4f3e1f54d?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/3847501/pexels-photo-3847501.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Imported and Italian Marble" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -350,7 +361,7 @@
         </a>
 
         <a href="products.html#granite" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/6769871/pexels-photo-6769871.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Granite" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -367,7 +378,7 @@
         </a>
 
         <a href="products.html#onyx" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1558618047-f4e70e3e76e3?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/13214152/pexels-photo-13214152.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Onyx and Backlit Stones" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -384,7 +395,7 @@
         </a>
 
         <a href="products.html#quartzite" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/41454534/pexels-photo-41454534.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Quartzite and Exotic Stones" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -401,7 +412,7 @@
         </a>
 
         <a href="products.html#sandstone" class="category-tile">
-          <img src="https://images.pexels.com/photos/12956025/pexels-photo-12956025.jpeg?w=700&q=85&fit=crop"
+          <img src="https://images.pexels.com/photos/12956025/pexels-photo-12956025.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="Sandstone and Slate" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -418,7 +429,7 @@
         </a>
 
         <a href="products.html#cnc" class="category-tile">
-          <img src="https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?w=700&q=85&fit=crop&auto=format"
+          <img src="https://images.pexels.com/photos/6788243/pexels-photo-6788243.jpeg?auto=compress&cs=tinysrgb&w=800"
             alt="CNC and Texture Work" class="category-tile-photo" loading="lazy" />
           <div class="category-tile-overlay"></div>
           <div class="category-tile-body">
@@ -466,8 +477,8 @@
   </section>
 
   <!-- ═══════════════════════════════════════
-     TESTIMONIAL STRIP
-═══════════════════════════════════════ -->
+     TESTIMONIAL STRIP (temporarily commented out until real client quote is ready)
+═══════════════════════════════════════
   <section style="padding:5rem 2rem;background:#2E5E4E;position:relative;overflow:hidden;">
     <div style="position:absolute;inset:0;pointer-events:none;">
       <svg style="width:100%;height:100%;opacity:0.06;" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice">
@@ -475,7 +486,6 @@
           font-size="200" fill="white" font-weight="700">STONE</text>
       </svg>
     </div>
-    <!-- TODO(soumya): verify/replace testimonial quote and attribution with a real client quote -->
     <div style="max-width:900px;margin:0 auto;text-align:center;position:relative;" class="reveal">
       <div
         style="font-size:2.5rem;color:rgba(255,255,255,0.3);font-family:'Cormorant Garamond',serif;line-height:1;margin-bottom:1rem;">
@@ -489,6 +499,7 @@
         [confirm client attribution &amp; location]</div>
     </div>
   </section>
+  -->
 
   <!-- ═══════════════════════════════════════
      CONDENSED QUOTE CTA BAND
@@ -501,7 +512,7 @@
       </h2>
       <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.85;margin-bottom:2.25rem;">
         Share your project requirements and our stone specialists will curate the perfect selection, provide competitive
-        pricing, and guide you through every step — from sample selection to delivery.
+        pricing, and guide you through every step from sample selection to delivery.
       </p>
       <a href="contact.html#quote" class="btn-primary">
         Get a Quote
@@ -523,15 +534,20 @@
 
         <!-- Brand -->
         <div>
-          <a href="index.html" class="footer-logo-link" aria-label="Modi International Home">
-            <img src="logo-full.png" alt="Modi International – Crafted by Nature. Delivered Worldwide"
-              class="footer-logo-full" />
+          <a href="index.html" class="footer-brand" aria-label="Modi International Home">
+            <div class="footer-brand-top">
+              <img src="logo-mark.png" alt="Modi International" class="footer-logo-mark" />
+              <div>
+                <div class="footer-wordmark">MODI</div>
+                <div class="footer-submark">International</div>
+              </div>
+            </div>
+            <div class="footer-tagline">Crafted by Nature. Delivered Worldwide</div>
           </a>
           <p
             style="font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.9;max-width:300px;margin-bottom:1.5rem;">
-            Premier importers, exporters, and manufacturers of natural stone — marble, granite, quartzite, onyx and
-            beyond. Serving the world from the stone capital of India
-            <!-- TODO(soumya): verify/replace founding year -->[confirm founding year].
+            Premier importers, exporters, and manufacturers of natural stone, including marble, granite, quartzite, onyx, and
+            beyond. Serving the world from the stone capital of India since 1999.
           </p>
           <!-- Social Links -->
           <div style="display:flex;gap:0.75rem;">
@@ -587,6 +603,7 @@
           <div
             style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.75rem;">
             Company</div>
+          <a class="footer-link" href="index.html">Home</a>
           <a class="footer-link" href="about.html">About Us</a>
           <a class="footer-link" href="services.html">Services</a>
           <a class="footer-link" href="contact.html">Contact</a>
@@ -630,8 +647,7 @@
       <div
         style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
         <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);">
-          © 2026 Modi International. All rights reserved. <!-- TODO(soumya): verify/replace founder name -->[confirm
-          founder name]
+          © 2026 Modi International. All rights reserved.
         </div>
         <div style="font-size:0.65rem;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase;">
           Udaipur · Rajasthan · India

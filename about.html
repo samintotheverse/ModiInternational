@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(sessionStorage.getItem('modi_preloader_shown')){document.documentElement.classList.add('preloader-seen');}}catch(e){}</script>
   <title>About Us – Modi International | Natural Stone Heritage &amp; Global Reach</title>
   <link rel="icon" type="image/png" href="logo-mark.png" />
-  <meta name="description" content="Discover the heritage of Modi International in Udaipur, Rajasthan — sourcing, processing, and exporting marble, granite, quartzite, onyx, and sandstone across 40+ countries." />
+  <meta name="description" content="Discover the heritage of Modi International in Udaipur, Rajasthan, sourcing, processing, and exporting marble, granite, quartzite, onyx, and sandstone across 40+ countries." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -35,6 +36,21 @@
 </head>
 <body>
 
+<!-- Slab Reveal Preloader -->
+<div id="site-preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-brand">
+      <img src="logo-mark.png" alt="Modi International" class="preloader-mark" />
+      <div class="preloader-wordmark">MODI</div>
+      <div class="preloader-submark">International</div>
+      <div class="preloader-tagline">Crafted by Nature. Delivered Worldwide</div>
+    </div>
+    <div class="preloader-track">
+      <div class="preloader-fill"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Custom Cursor -->
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-ring" id="cursorRing"></div>
@@ -61,7 +77,8 @@
     </a>
 
     <!-- Desktop Nav -->
-    <nav id="desktopNav" style="display:flex;align-items:center;gap:2.5rem;">
+    <nav id="desktopNav" style="display:flex;align-items:center;gap:2.25rem;">
+      <a href="index.html" class="nav-link">Home</a>
       <a href="products.html" class="nav-link">Products</a>
       <a href="services.html" class="nav-link">Services</a>
       <a href="about.html" class="nav-link active" aria-current="page">About Us</a>
@@ -81,6 +98,7 @@
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
   <button onclick="toggleMenu()" style="position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;cursor:pointer;font-size:1.5rem;">✕</button>
+  <a href="index.html" class="mobile-menu-link" onclick="toggleMenu()">Home</a>
   <a href="products.html" class="mobile-menu-link" onclick="toggleMenu()">Products</a>
   <a href="services.html" class="mobile-menu-link" onclick="toggleMenu()">Services</a>
   <a href="about.html" class="mobile-menu-link active" aria-current="page" onclick="toggleMenu()">About Us</a>
@@ -99,7 +117,7 @@
   <div class="hero-content">
     <div class="hero-eyebrow">
       <span></span>
-      Udaipur, Rajasthan, India &nbsp;·&nbsp; <!-- TODO(soumya): verify/replace founding year -->[confirm founding year]
+      Udaipur, Rajasthan, India &nbsp;·&nbsp; Est. 1999
       <span></span>
     </div>
     <h1 class="hero-title">About <em>Us</em></h1>
@@ -125,10 +143,10 @@
         </h2>
         <span class="h-divider" style="margin-bottom:1.5rem;"></span>
         <p style="color:rgba(17,17,17,0.65);font-size:0.95rem;line-height:1.9;margin-bottom:1.25rem;">
-          Founded by <!-- TODO(soumya): verify/replace founder name --><strong style="color:#111;font-weight:600;">[confirm founder name]</strong>, Modi International stands as one of Udaipur's most trusted names in the natural stone industry. With an unwavering commitment to quality, we source the finest marble, granite, quartzite, onyx and sandstone directly from premier quarries across Rajasthan and beyond.
+          Founded by <strong style="color:#111;font-weight:600;">Naveen Modi</strong>, Modi International stands as one of Udaipur's most trusted names in the natural stone industry. With an unwavering commitment to quality, we source the finest marble, granite, quartzite, onyx and sandstone directly from premier quarries across Rajasthan and beyond.
         </p>
         <p style="color:rgba(17,17,17,0.6);font-size:0.95rem;line-height:1.9;margin-bottom:2.5rem;">
-          Our state-of-the-art processing facility in Udaipur is equipped with precision Italian machinery for cutting, honing, polishing, and CNC texture work — enabling us to deliver not just raw beauty, but bespoke architectural solutions to luxury hotels, residences, and commercial projects worldwide.
+          Our state-of-the-art processing facility in Udaipur is equipped with precision Italian machinery for cutting, honing, polishing, and CNC texture work, enabling us to deliver not just raw beauty, but bespoke architectural solutions to luxury hotels, residences, and commercial projects worldwide.
         </p>
         <a href="contact.html" class="btn-primary" style="background:#2E5E4E;border-color:#2E5E4E;color:#fff;">
           Partner With Us
@@ -141,8 +159,8 @@
         <div style="position:relative;margin-bottom:2rem;">
           <div style="height:320px;position:relative;overflow:hidden;">
             <img
-              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85&fit=crop&auto=format"
-              alt="Makrana White Marble slab — close-up showing crystalline surface"
+              src="https://images.pexels.com/photos/4709431/pexels-photo-4709431.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Makrana White Marble slab, close-up showing crystalline surface"
               loading="lazy"
               style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.8s ease;"
               onmouseover="this.style.transform='scale(1.04)'"
@@ -161,23 +179,20 @@
 
         <div class="about-stats-grid">
           <div class="about-stat">
-            <!-- TODO(soumya): verify/replace founding year -->
-            <div class="about-stat-num">[confirm year]</div>
+            <div class="about-stat-num">1999</div>
             <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Year Founded</div>
           </div>
           <div class="about-stat">
-            <!-- TODO(soumya): verify/replace projects delivered count -->
-            <div class="about-stat-num">[confirm count]+</div>
-            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Projects Delivered</div>
+            <div class="about-stat-num">2,000+</div>
+            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Import &amp; Export Deals</div>
           </div>
           <div class="about-stat">
             <div class="about-stat-num">40+</div>
             <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Countries Served</div>
           </div>
           <div class="about-stat">
-            <!-- TODO(soumya): verify/replace quality certification -->
-            <div class="about-stat-num">[confirm]</div>
-            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Certified Quality</div>
+            <div class="about-stat-num">GST &amp; IEC</div>
+            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.5);margin-top:0.25rem;">Registered Exporter</div>
           </div>
         </div>
       </div>
@@ -197,7 +212,7 @@
         <div class="section-eyebrow" style="color:#2E5E4E;">Global Footprint</div>
         <h2 class="section-title section-title-light" style="margin-bottom:1.5rem;">Trusted by the<br/><em style="font-style:italic;">World's Best</em></h2>
         <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.9;margin-bottom:2.5rem;">
-          From luxury resort lobbies in Dubai to private residences in London and commercial towers in Singapore — Modi International's stone adorns the most prestigious spaces across the globe. Our clients trust us for consistency, reliability, and the rarest selections.
+          From luxury resort lobbies in Dubai to private residences in London and commercial towers in Singapore, Modi International's stone adorns prestigious spaces across the globe. Our clients trust us for consistency, reliability, and the rarest selections.
         </p>
 
         <!-- Client Verticals -->
@@ -312,11 +327,18 @@
 
       <!-- Brand -->
       <div>
-        <a href="index.html" class="footer-logo-link" aria-label="Modi International Home">
-          <img src="logo-full.png" alt="Modi International – Crafted by Nature. Delivered Worldwide" class="footer-logo-full" />
+        <a href="index.html" class="footer-brand" aria-label="Modi International Home">
+          <div class="footer-brand-top">
+            <img src="logo-mark.png" alt="Modi International" class="footer-logo-mark" />
+            <div>
+              <div class="footer-wordmark">MODI</div>
+              <div class="footer-submark">International</div>
+            </div>
+          </div>
+          <div class="footer-tagline">Crafted by Nature. Delivered Worldwide</div>
         </a>
         <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.9;max-width:300px;margin-bottom:1.5rem;">
-          Premier importers, exporters, and manufacturers of natural stone — marble, granite, quartzite, onyx and beyond. Serving the world from the stone capital of India <!-- TODO(soumya): verify/replace founding year -->[confirm founding year].
+          Premier importers, exporters, and manufacturers of natural stone, including marble, granite, quartzite, onyx, and beyond. Serving the world from the stone capital of India since 1999.
         </p>
         <!-- Social Links -->
         <div style="display:flex;gap:0.75rem;">
@@ -347,6 +369,7 @@
       <!-- Company -->
       <div>
         <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.75rem;">Company</div>
+        <a class="footer-link" href="index.html">Home</a>
         <a class="footer-link" href="about.html">About Us</a>
         <a class="footer-link" href="services.html">Services</a>
         <a class="footer-link" href="contact.html">Contact</a>
@@ -377,7 +400,7 @@
     <!-- Bottom bar -->
     <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
       <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);">
-        © 2026 Modi International. All rights reserved. <!-- TODO(soumya): verify/replace founder name -->[confirm founder name]
+        © 2026 Modi International. All rights reserved.
       </div>
       <div style="font-size:0.65rem;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase;">
         Udaipur · Rajasthan · India

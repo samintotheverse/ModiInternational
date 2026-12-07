@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(sessionStorage.getItem('modi_preloader_shown')){document.documentElement.classList.add('preloader-seen');}}catch(e){}</script>
   <title>Services &amp; Process – Modi International | Cut-to-Size, CNC &amp; Export</title>
   <link rel="icon" type="image/png" href="logo-mark.png" />
   <meta name="description" content="Explore Modi International's natural stone processing capabilities: block sourcing, precision Italian cut-to-size fabrication, surface finishing, CNC carving, QA, and global export." />
@@ -35,6 +36,21 @@
 </head>
 <body>
 
+<!-- Slab Reveal Preloader -->
+<div id="site-preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-brand">
+      <img src="logo-mark.png" alt="Modi International" class="preloader-mark" />
+      <div class="preloader-wordmark">MODI</div>
+      <div class="preloader-submark">International</div>
+      <div class="preloader-tagline">Crafted by Nature. Delivered Worldwide</div>
+    </div>
+    <div class="preloader-track">
+      <div class="preloader-fill"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Custom Cursor -->
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-ring" id="cursorRing"></div>
@@ -61,7 +77,8 @@
     </a>
 
     <!-- Desktop Nav -->
-    <nav id="desktopNav" style="display:flex;align-items:center;gap:2.5rem;">
+    <nav id="desktopNav" style="display:flex;align-items:center;gap:2.25rem;">
+      <a href="index.html" class="nav-link">Home</a>
       <a href="products.html" class="nav-link">Products</a>
       <a href="services.html" class="nav-link active" aria-current="page">Services</a>
       <a href="about.html" class="nav-link">About Us</a>
@@ -81,6 +98,7 @@
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
   <button onclick="toggleMenu()" style="position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;cursor:pointer;font-size:1.5rem;">✕</button>
+  <a href="index.html" class="mobile-menu-link" onclick="toggleMenu()">Home</a>
   <a href="products.html" class="mobile-menu-link" onclick="toggleMenu()">Products</a>
   <a href="services.html" class="mobile-menu-link active" aria-current="page" onclick="toggleMenu()">Services</a>
   <a href="about.html" class="mobile-menu-link" onclick="toggleMenu()">About Us</a>
@@ -104,7 +122,7 @@
     </div>
     <h1 class="hero-title">Our <em>Process</em></h1>
     <p class="hero-subtitle">
-      State-of-the-art processing in Udaipur — from quarry block selection to cut-to-size architectural delivery.
+      State-of-the-art processing in Udaipur, from quarry block selection to cut-to-size architectural delivery.
     </p>
   </div>
 </section>
@@ -147,7 +165,7 @@
           <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
         </svg>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#fff;margin-bottom:0.75rem;">Surface Finishing</h3>
-        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.8;">Mirror-polished, honed, leathered, brushed, flamed, sandblasted — our finishing lines deliver the exact texture your design demands, from ultra-gloss to raw rustic.</p>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.8;">Mirror-polished, honed, leathered, brushed, flamed, and sandblasted finishes. Our finishing lines deliver the exact texture your design demands, from ultra-gloss to raw rustic.</p>
       </div>
 
       <div class="service-card">
@@ -165,7 +183,7 @@
           <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#fff;margin-bottom:0.75rem;">Quality Assurance</h3>
-        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.8;">100% inspection of every slab and piece — checking thickness tolerances, surface finish, shading consistency, and packaging integrity before shipment.</p>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.8;">100% inspection of every slab and piece, checking thickness tolerances, surface finish, shading consistency, and packaging integrity before shipment.</p>
       </div>
 
       <div class="service-card">
@@ -199,7 +217,7 @@
             <div class="process-step-num">II</div>
             <div>
               <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;margin-bottom:0.4rem;">Finishing the Surface</h4>
-              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.7;">From cutting to final finish — polished, honed, leathered, or CNC textured — precision processing unlocks the stone's full potential.</p>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.7;">From cutting to final finish, including polished, honed, leathered, or CNC textured surfaces, precision processing unlocks the stone's full potential.</p>
             </div>
           </div>
           <div class="process-step" onclick="setProcessStep(2,this)">
@@ -286,11 +304,18 @@
 
       <!-- Brand -->
       <div>
-        <a href="index.html" class="footer-logo-link" aria-label="Modi International Home">
-          <img src="logo-full.png" alt="Modi International – Crafted by Nature. Delivered Worldwide" class="footer-logo-full" />
+        <a href="index.html" class="footer-brand" aria-label="Modi International Home">
+          <div class="footer-brand-top">
+            <img src="logo-mark.png" alt="Modi International" class="footer-logo-mark" />
+            <div>
+              <div class="footer-wordmark">MODI</div>
+              <div class="footer-submark">International</div>
+            </div>
+          </div>
+          <div class="footer-tagline">Crafted by Nature. Delivered Worldwide</div>
         </a>
         <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.9;max-width:300px;margin-bottom:1.5rem;">
-          Premier importers, exporters, and manufacturers of natural stone — marble, granite, quartzite, onyx and beyond. Serving the world from the stone capital of India <!-- TODO(soumya): verify/replace founding year -->[confirm founding year].
+          Premier importers, exporters, and manufacturers of natural stone, including marble, granite, quartzite, onyx, and beyond. Serving the world from the stone capital of India since 1999.
         </p>
         <!-- Social Links -->
         <div style="display:flex;gap:0.75rem;">
@@ -321,6 +346,7 @@
       <!-- Company -->
       <div>
         <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.75rem;">Company</div>
+        <a class="footer-link" href="index.html">Home</a>
         <a class="footer-link" href="about.html">About Us</a>
         <a class="footer-link" href="services.html">Services</a>
         <a class="footer-link" href="contact.html">Contact</a>
@@ -351,7 +377,7 @@
     <!-- Bottom bar -->
     <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
       <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);">
-        © 2026 Modi International. All rights reserved. <!-- TODO(soumya): verify/replace founder name -->[confirm founder name]
+        © 2026 Modi International. All rights reserved.
       </div>
       <div style="font-size:0.65rem;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase;">
         Udaipur · Rajasthan · India
