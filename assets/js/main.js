@@ -360,17 +360,61 @@ function initReveal() {
 }
 
 // ── Form Submit (guarded) ───────────────────────────────
-function handleFormSubmit(e) {
+const QUOTE_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbyAi8anga8UenBtSrutOtJZShpPTraMDD1pB0P3twB40TZJhX7ULWctp2OFkCyH9dMh/exec';
+
+async function handleFormSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('quoteForm');
   const success = document.getElementById('formSuccess');
   if (!form || !success) return;
 
-  success.style.display = 'block';
-  setTimeout(() => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+  }
+
+  const getValue = (id) => {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
+  };
+
+  const params = new URLSearchParams({
+    name: getValue('fName'),
+    company: getValue('fCompany'),
+    email: getValue('fEmail'),
+    phone: getValue('fPhone'),
+    country: getValue('fCountry'),
+    stone: getValue('fStone'),
+    quantity: getValue('fQty'),
+    message: getValue('fMsg')
+  });
+
+  try {
+    await fetch(QUOTE_ENDPOINT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+      },
+      body: params.toString()
+    });
+
+    success.style.display = 'block';
     form.reset();
-    success.style.display = 'none';
-  }, 4000);
+    setTimeout(() => {
+      success.style.display = 'none';
+    }, 4000);
+  } catch (err) {
+    console.error('Quote form submission failed:', err);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+    }
+  }
 }
 
 function sendWhatsApp() {
