@@ -242,7 +242,7 @@ function renderCategoryCatalog() {
             ${intro}
           </p>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;">
+        <div class="cards-grid">
           ${catStones.map((s, i) => createStoneCardHTML(s, i)).join('')}
         </div>
       </section>
