@@ -689,15 +689,19 @@ function sendWhatsApp() {
   const fCompany = document.getElementById('fCompany');
   const fCountry = document.getElementById('fCountry');
 
-  const name = (fName && fName.value) || 'Customer';
-  const stone = (fStone && fStone.value) || 'Stone product';
-  const qty = (fQty && fQty.value) || '';
-  const msg = (fMsg && fMsg.value) || '';
-  const company = (fCompany && fCompany.value) || '';
-  const country = (fCountry && fCountry.value) || '';
+  const name = (fName && fName.value.trim()) || '';
+  const stone = (fStone && fStone.value) || '';
+  const qty = (fQty && fQty.value.trim()) || '';
+  const msg = (fMsg && fMsg.value.trim()) || '';
+  const company = (fCompany && fCompany.value.trim()) || '';
+  const country = (fCountry && fCountry.value.trim()) || '';
 
-  const text = `Hello Modi International,%0A%0AI am interested in enquiring about natural stone.%0A%0A*Name:* ${name}%0A*Company:* ${company}%0A*Country:* ${country}%0A*Stone Interest:* ${stone}%0A*Quantity:* ${qty}%0A*Details:* ${msg}%0A%0AKindly get back to me. Thank you.`;
-  window.open(`https://wa.me/919414156624?text=${text}`, '_blank');
+  const hasDetails = name || stone || qty || msg || company || country;
+  const text = hasDetails
+    ? `Hello Modi International, I would like to inquire about your natural stone collection.%0A%0A*Name:* ${name || 'N/A'}%0A*Company:* ${company || 'N/A'}%0A*Country:* ${country || 'N/A'}%0A*Stone Interest:* ${stone || 'N/A'}%0A*Quantity:* ${qty || 'N/A'}%0A*Details:* ${msg || 'N/A'}`
+    : 'Hello%20Modi%20International%2C%20I%20would%20like%20to%20inquire%20about%20your%20natural%20stone%20collection.';
+
+  window.open(`https://wa.me/916377815765?text=${text}`, '_blank', 'noopener,noreferrer');
 }
 
 const PRODUCT_INQUIRY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyC2MczkHfG8Ui1UHRqP2T1sbV7T-7TXXSwL5H_bqmE0Fnnj3uibObTyyxYggRAVvXkkQ/exec';
