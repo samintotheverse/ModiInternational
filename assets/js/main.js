@@ -433,10 +433,19 @@ const stoneCategories = [
 ];
 
 let currentModalStone = null;
+let currentModalCategory = null;
+
+function getCategoryLabel(categoryId) {
+  const match = stoneCategories.find(c => c.id === categoryId);
+  return match ? match.label : 'Natural Stone';
+}
 
 function createStoneCardHTML(s, i) {
+  const categoryLabel = getCategoryLabel(s.category);
+  const safeName = s.name.replace(/'/g, "\\'");
+  const safeCat = categoryLabel.replace(/'/g, "\\'");
   return `
-    <div class="stone-card reveal" style="animation-delay:${i * 0.07}s;" onclick="openModal('${s.name}')">
+    <div class="stone-card reveal" style="animation-delay:${i * 0.07}s;" onclick="openModal('${safeName}', '${safeCat}')">
       <img
         class="stone-card-photo"
         src="${s.img}"
@@ -457,7 +466,7 @@ function createStoneCardHTML(s, i) {
         <p style="font-size:0.86rem;color:rgba(255,255,255,0.72);line-height:1.55;margin-bottom:1rem;">${s.desc}</p>
 
         <div class="stone-card-actions">
-          <button onclick="event.stopPropagation();openModal('${s.name}')" class="btn-primary" style="font-size:0.6rem;padding:0.6rem 1.25rem;width:100%;justify-content:center;">
+          <button onclick="event.stopPropagation();openModal('${safeName}', '${safeCat}')" class="btn-primary" style="font-size:0.6rem;padding:0.6rem 1.25rem;width:100%;justify-content:center;">
             Inquire About This Stone
           </button>
         </div>
@@ -532,12 +541,24 @@ function initCategoryScrollSpy() {
 }
 
 // ── Modal Logic (guarded) ───────────────────────────────
-function openModal(stoneName) {
+function openModal(stoneName, categoryLabel) {
   const modal = document.getElementById('inquiryModal');
   const title = document.getElementById('modalTitle');
+  const categoryEl = document.getElementById('modalCategory');
+  const success = document.getElementById('modalSuccess');
   if (!modal || !title) return;
+
+  let resolvedCategory = categoryLabel;
+  if (!resolvedCategory) {
+    const found = stones.find(s => s.name === stoneName);
+    resolvedCategory = found ? getCategoryLabel(found.category) : 'Natural Stone';
+  }
+
   currentModalStone = stoneName;
+  currentModalCategory = resolvedCategory;
   title.textContent = stoneName;
+  if (categoryEl) categoryEl.textContent = `Stone Inquiry · ${resolvedCategory}`;
+  if (success) success.style.display = 'none';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -679,23 +700,63 @@ function sendWhatsApp() {
   window.open(`https://wa.me/919414156624?text=${text}`, '_blank');
 }
 
-function submitModalInquiry() {
+const PRODUCT_INQUIRY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyC2MczkHfG8Ui1UHRqP2T1sbV7T-7TXXSwL5H_bqmE0Fnnj3uibObTyyxYggRAVvXkkQ/exec';
+
+async function submitModalInquiry(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  const form = document.getElementById('inquiryForm');
   const mName = document.getElementById('mName');
   const mPhone = document.getElementById('mPhone');
+  const mEmail = document.getElementById('mEmail');
   const mMsg = document.getElementById('mMsg');
+  const submitBtn = document.getElementById('modalSubmitBtn');
+  const success = document.getElementById('modalSuccess');
 
-  const name = (mName && mName.value) || '';
-  const phone = (mPhone && mPhone.value) || '';
-  const stone = currentModalStone || 'Natural Stone';
-  const msg = (mMsg && mMsg.value) || '';
+  if (form && !form.reportValidity()) return;
 
-  const text = `Hello Modi International,%0A%0AI am enquiring about *${stone}*.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Details:* ${msg}%0A%0APlease contact me. Thank you.`;
-  window.open(`https://wa.me/919414156624?text=${text}`, '_blank');
-  closeModal();
-}
+  const selectedStoneTitle = currentModalStone || 'Natural Stone';
+  const selectedStoneCategory = currentModalCategory || 'Natural Stone';
+  const fullName = (mName && mName.value.trim()) || '';
+  const phoneNumber = (mPhone && mPhone.value.trim()) || '';
+  const emailAddress = (mEmail && mEmail.value.trim()) || '';
+  const projectDetails = (mMsg && mMsg.value.trim()) || '';
 
-function sendModalWhatsApp() {
-  submitModalInquiry();
+  const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Inquiry';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+  }
+
+  try {
+    await fetch(PRODUCT_INQUIRY_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        stone: selectedStoneTitle,
+        category: selectedStoneCategory,
+        name: fullName,
+        phone: phoneNumber,
+        email: emailAddress,
+        details: projectDetails
+      })
+    });
+
+    if (form) form.reset();
+    if (success) success.style.display = 'block';
+    setTimeout(() => {
+      if (success) success.style.display = 'none';
+      closeModal();
+    }, 2200);
+  } catch (err) {
+    console.error('Product inquiry submission failed:', err);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+  }
 }
 
 // ── Custom Cursor (guarded) ───────────────────────────────
