@@ -440,20 +440,27 @@ function getCategoryLabel(categoryId) {
   return match ? match.label : 'Natural Stone';
 }
 
+function escapeAttr(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function createStoneCardHTML(s, i) {
   const categoryLabel = getCategoryLabel(s.category);
-  const safeName = s.name.replace(/'/g, "\\'");
-  const safeCat = categoryLabel.replace(/'/g, "\\'");
+  const safeName = escapeAttr(s.name);
+  const safeCat = escapeAttr(categoryLabel);
   return `
-    <div class="stone-card reveal" style="animation-delay:${i * 0.07}s;" onclick="openModal('${safeName}', '${safeCat}')">
+    <div class="stone-card reveal" style="animation-delay:${i * 0.07}s;" data-stone="${safeName}" data-category="${safeCat}">
       <img
         class="stone-card-photo"
         src="${s.img}"
-        alt="${s.name}, ${s.origin}, natural stone texture"
+        alt="${safeName}, ${escapeAttr(s.origin)}, natural stone texture"
         loading="lazy"
         decoding="async"
         style="background:${s.fallback};"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
       />
       <div style="display:none;position:absolute;inset:0;background:${s.fallback};"></div>
 
@@ -466,13 +473,37 @@ function createStoneCardHTML(s, i) {
         <p style="font-size:0.86rem;color:rgba(255,255,255,0.72);line-height:1.55;margin-bottom:1rem;">${s.desc}</p>
 
         <div class="stone-card-actions">
-          <button onclick="event.stopPropagation();openModal('${safeName}', '${safeCat}')" class="btn-primary" style="font-size:0.6rem;padding:0.6rem 1.25rem;width:100%;justify-content:center;">
+          <button type="button" class="btn-primary stone-inquire-btn" data-stone="${safeName}" data-category="${safeCat}" style="font-size:0.6rem;padding:0.6rem 1.25rem;width:100%;justify-content:center;">
             Inquire About This Stone
           </button>
         </div>
       </div>
     </div>
   `;
+}
+
+function bindStoneCardEvents(container) {
+  if (!container) return;
+
+  container.querySelectorAll('.stone-card').forEach(card => {
+    card.addEventListener('click', () => {
+      openModal(card.dataset.stone, card.dataset.category);
+    });
+  });
+
+  container.querySelectorAll('.stone-inquire-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(btn.dataset.stone, btn.dataset.category);
+    });
+  });
+
+  container.querySelectorAll('.stone-card-photo').forEach(img => {
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
+    });
+  });
 }
 
 // ── Render Category Grids on products.html ───────────────────────────
@@ -501,6 +532,7 @@ function renderCategoryCatalog() {
     `;
   }).join('');
 
+  bindStoneCardEvents(container);
   initReveal();
   initCategoryScrollSpy();
 }
@@ -511,6 +543,7 @@ function renderStones(filter) {
   if (!grid) return;
   const filtered = filter === 'all' ? stones : stones.filter(s => s.category === filter);
   grid.innerHTML = filtered.map((s, i) => createStoneCardHTML(s, i)).join('');
+  bindStoneCardEvents(grid);
 
   setTimeout(() => {
     document.querySelectorAll('#stoneGrid .reveal').forEach(el => {
@@ -572,10 +605,45 @@ function closeModal() {
 
 function initModal() {
   const modal = document.getElementById('inquiryModal');
+  const closeBtn = document.getElementById('modalCloseBtn');
+  const form = document.getElementById('inquiryForm');
   if (!modal) return;
   modal.addEventListener('click', function(e) {
     if (e.target === this) closeModal();
   });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+  if (form) {
+    form.addEventListener('submit', submitModalInquiry);
+  }
+}
+
+function initNavigation() {
+  const toggleBtn = document.getElementById('menuToggle');
+  const closeBtn = document.getElementById('mobileMenuClose');
+  const mobileLinks = document.querySelectorAll('#mobileMenu a');
+  if (toggleBtn) toggleBtn.addEventListener('click', toggleMenu);
+  if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+}
+
+function initProcessSteps() {
+  const steps = document.querySelectorAll('.process-step[data-step]');
+  if (!steps.length) return;
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      const idx = parseInt(step.dataset.step, 10);
+      if (!Number.isNaN(idx)) setProcessStep(idx, step);
+    });
+  });
+}
+
+function initQuoteForm() {
+  const form = document.getElementById('quoteForm');
+  const waBtn = document.getElementById('whatsappQuoteBtn');
+  if (form) form.addEventListener('submit', handleFormSubmit);
+  if (waBtn) waBtn.addEventListener('click', sendWhatsApp);
 }
 
 // ── Process Steps (guarded) ───────────────────────────────
@@ -853,6 +921,9 @@ function initPreloader() {
 // ── Init ───────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   initPreloader();
+  initNavigation();
+  initProcessSteps();
+  initQuoteForm();
   renderCategoryCatalog();
   renderStones('all');
   initModal();
